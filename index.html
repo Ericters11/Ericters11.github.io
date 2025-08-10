@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ERICTERS — Welcome</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --accent-red: #ff1f1f;
+      --blood-1: rgba(255,0,0,0.15);
+      --blood-2: rgba(255,0,0,0.25);
+      --blood-outline: rgba(255,0,0,0.65);
+      --card-border: rgba(255,0,0,0.08);
+      --text-soft: rgba(255,150,150,0.75);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: #050000;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      color: white;
+    }
+    #background-canvas {
+      position: fixed; top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      filter: blur(4px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    #background-glow {
+      position: fixed; top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      background: radial-gradient(circle at center, rgba(255,0,0,0.25), transparent 70%);
+      animation: glowPulse 6s ease-in-out infinite;
+      z-index: 0;
+    }
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.6; }
+    }
+    header.site-header {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: 72px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 36px;
+      background: linear-gradient(180deg, rgba(40,0,0,0.6), rgba(20,0,0,0.2));
+      border-bottom: 1px solid var(--card-border);
+      z-index: 1000;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--accent-red);
+      font-size: 1.1rem;
+    }
+    nav.socials {
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+    nav.socials a {
+      color: rgba(255,180,180,0.92);
+      padding: 4px 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: color 0.2s ease;
+    }
+    nav.socials a:hover { color: var(--accent-red); }
+    .hero {
+      min-height: 100vh;
+      padding: 110px 32px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      text-align: center;
+      z-index: 5;
+    }
+
+    /* Blood hand image style */
+    .blood-hand {
+      max-width: 180px;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 0 8px rgba(255, 0, 0, 0.7));
+      user-select: none;
+
+      animation:
+        circularSmooth 4s linear infinite,
+        glowPulseImage 2s ease-in-out infinite;
+      will-change: transform, filter;
+    }
+
+    /* Smooth circular motion using sin/cos approximation with smooth steps */
+    @keyframes circularSmooth {
+      0% {
+        transform: translateX(0) translateY(0);
+        filter: drop-shadow(0 0 8px rgba(255, 0, 0, 0.7)) blur(0);
+      }
+      12.5% {
+        transform: translateX(2.83px) translateY(2.83px);
+        filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.8)) blur(0.4px);
+      }
+      25% {
+        transform: translateX(4px) translateY(4px);
+        filter: drop-shadow(0 0 12px rgba(255, 0, 0, 0.85)) blur(0.6px);
+      }
+      37.5% {
+        transform: translateX(2.83px) translateY(5.66px);
+        filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.8)) blur(0.4px);
+      }
+      50% {
+        transform: translateX(0) translateY(6px);
+        filter: drop-shadow(0 0 8px rgba(255, 0, 0, 0.7)) blur(0);
+      }
+      62.5% {
+        transform: translateX(-2.83px) translateY(5.66px);
+        filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.8)) blur(0.4px);
+      }
+      75% {
+        transform: translateX(-4px) translateY(4px);
+        filter: drop-shadow(0 0 12px rgba(255, 0, 0, 0.85)) blur(0.6px);
+      }
+      87.5% {
+        transform: translateX(-2.83px) translateY(2.83px);
+        filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.8)) blur(0.4px);
+      }
+      100% {
+        transform: translateX(0) translateY(0);
+        filter: drop-shadow(0 0 8px rgba(255, 0, 0, 0.7)) blur(0);
+      }
+    }
+
+    @keyframes glowPulseImage {
+      0%, 100% {
+        filter: drop-shadow(0 0 8px rgba(255, 0, 0, 0.7));
+      }
+      50% {
+        filter: drop-shadow(0 0 18px rgba(255, 0, 0, 1));
+      }
+    }
+
+    .eyebrow {
+      color: white;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+    .title {
+      font-weight: 900;
+      font-size: clamp(40px, 6vw, 96px);
+      line-height: 1.1;
+      color: white;
+      text-shadow: 0 6px 30px rgba(80,0,0,0.6), 0 0 40px rgba(255,0,0,0.2);
+      margin-bottom: 10px;
+    }
+    .title .rainbow {
+      background: linear-gradient(270deg, #ff1f1f, #cc0000, #ff6666, #aa0000, #ff1f1f);
+      background-size: 600% 600%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: rainbow-tween 8s ease infinite;
+      display: inline-block;
+    }
+    @keyframes rainbow-tween {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .subtitle {
+      max-width: 900px;
+      font-size: 1.05rem;
+      line-height: 1.5;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+      color: rgba(255, 150, 150, 0.75);
+      background: linear-gradient(
+        90deg,
+        rgba(255, 150, 150, 0.4) 0%,
+        rgba(255, 200, 200, 0.9) 50%,
+        rgba(200, 80, 80, 0.6) 70%,
+        rgba(255, 150, 150, 0.4) 100%
+      );
+      background-size: 200% 100%;
+      animation: shimmer 3s linear infinite;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow:
+        0 0 6px rgba(150, 50, 50, 0.5),
+        0 0 12px rgba(150, 50, 50, 0.3);
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+    .btn-blood {
+      background: var(--blood-1);
+      border: 2px solid var(--blood-outline);
+      backdrop-filter: blur(4px);
+      box-shadow: inset 0 0 18px rgba(255,0,0,0.25), 0 0 20px rgba(255,0,0,0.12);
+      color: white;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      border-radius: 12px;
+      padding: 12px 28px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      opacity: 0.9;
+      user-select: none;
+    }
+    .btn-blood:hover {
+      background: var(--blood-2);
+      box-shadow: inset 0 0 28px rgba(255,0,0,0.35), 0 0 35px rgba(255,0,0,0.25);
+      opacity: 1;
+    }
+    .btn-blood.clicked {
+      transform: scale(1.08);
+      box-shadow: inset 0 0 28px rgba(255,0,0,0.5), 0 0 35px rgba(255,0,0,0.3);
+    }
+    @media (max-width: 700px) {
+      .hero { padding: 120px 20px 20px; }
+      .title { font-size: 32px; }
+      .hero-actions { flex-direction: column; gap: 14px; }
+    }
+
+    @keyframes blurFade {
+      0% { filter: blur(0); opacity: 1; }
+      50% { filter: blur(3px); opacity: 0.6; }
+      100% { filter: blur(0); opacity: 1; }
+    }
+    .blur-anim { animation: blurFade 0.4s ease forwards; }
+  </style>
+</head>
+<body>
+  <canvas id="background-canvas"></canvas>
+  <div id="background-glow"></div>
+
+  <header class="site-header">
+    <div class="brand">ERICTERS</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <!-- Updated blood hand image -->
+      <img class="blood-hand" src="https://i.postimg.cc/QtcPKSrc/bloody-handprint-1.png" alt="Blood Hand" />
+      
+      <div class="eyebrow">Introducing.</div>
+      <h1 class="title"><span class="rainbow">Welcome to</span></h1>
+      <h1 id="ericters-text" class="title">
+        <span>E</span><span>R</span><span>I</span><span>C</span><span>T</span><span>E</span><span>R</span><span>S</span>
+      </h1>
+      <p class="subtitle">You can now finally not do your boring Script keys and instead bypass them at our Discord server! A next-generation visual language and execution design — elegant, fast, and built for exploiters.</p>
+      <div class="hero-actions">
+        <button class="btn-blood">BYPASS NOW</button>
+        <button class="btn-blood">STORE</button>
+      </div>
+      <nav class="socials">
+        <a href="#">Discord</a>
+        <a href="#">YouTube</a>
+        <a href="#">Twitter</a>
+        <a href="#">GitHub</a>
+      </nav>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll('.btn-blood').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.classList.add('clicked');
+        setTimeout(() => btn.classList.remove('clicked'), 2000);
+      });
+    });
+
+    const canvas = document.getElementById('background-canvas');
+    const ctx = canvas.getContext('2d');
+    let cubes = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    function createCubes() {
+      cubes = [];
+      for (let i = 0; i < 6; i++) {
+        cubes.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          size: 80 + Math.random() * 50,
+          speed: 0.2 + Math.random() * 0.3,
+          offset: Math.random() * 1000
+        });
+      }
+    }
+    createCubes();
+
+    function drawCubes() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      cubes.forEach(cube => {
+        const time = Date.now() * 0.001 + cube.offset;
+        const x = cube.x + Math.sin(time * cube.speed) * 50;
+        const y = cube.y + Math.cos(time * cube.speed) * 50;
+
+        ctx.fillStyle = "rgba(255,0,0,0.12)";
+        ctx.strokeStyle = "rgba(255,0,0,0.3)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.rect(x, y, cube.size, cube.size);
+        ctx.fill();
+        ctx.stroke();
+      });
+      requestAnimationFrame(drawCubes);
+    }
+    drawCubes();
+
+    const specialChars = ['@', '?', '$', '#', '!'];
+    const erictersSpans = document.querySelectorAll('#ericters-text span');
+    erictersSpans.forEach(span => span.dataset.original = span.textContent);
+
+    function randomChar() {
+      return specialChars[Math.floor(Math.random() * specialChars.length)];
+    }
+
+    function animateLetterSwap(span) {
+      span.classList.add('blur-anim');
+      setTimeout(() => { span.textContent = randomChar(); }, 150);
+      setTimeout(() => {
+        span.textContent = span.dataset.original;
+        span.classList.remove('blur-anim');
+      }, 400);
+    }
+
+    function randomSwap() {
+      const idx = Math.floor(Math.random() * erictersSpans.length);
+      animateLetterSwap(erictersSpans[idx]);
+    }
+
+    setInterval(randomSwap, 600);
+  </script>
+</body>
+  </html>
+  
